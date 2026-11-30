@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#291b37">
+<title>2.4 · Limitaciones técnicas, sesgos y márgenes de error</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #291b37;
+  --muted: #594a63;
+  --paper: #fbf7f3;
+  --lilac: #eae0f6;
+  --lime: #e5f392;
+  --line: #d9cce0;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: inherit; }
+button { color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #8860ab; outline-offset: 5px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1160px, calc(100% - 3rem)); margin-inline: auto; }
+.top { border-bottom: 1px solid #584665; }
+.top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding-block: .85rem; }
+.top p { margin: 0; font-size: .88rem; font-weight: 650; }
+.top nav { display: flex; gap: .7rem 1.45rem; flex-wrap: wrap; }
+.top a { color: #eee1f7; font-size: .88rem; text-underline-offset: .3em; }
+.hero { color: #fff8ef; background: var(--ink); }
+.hero-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+.kicker { margin: 0 0 .8rem; font-size: .76rem; letter-spacing: .13em; font-weight: 750; text-transform: uppercase; }
+.hero .kicker { color: var(--lime); }
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+h1, h2 { font-family: var(--serif); font-weight: normal; }
+h1 { max-width: 13ch; font-size: clamp(2.65rem, 6vw, 5.25rem); letter-spacing: -.055em; }
+h1 em { color: var(--lime); font-weight: normal; }
+h2 { font-size: clamp(2.05rem, 4vw, 3.45rem); letter-spacing: -.045em; }
+.hero .intro { max-width: 49ch; color: #f0e3f4; font-size: 1.08rem; }
+.cta { display: inline-block; margin-top: .45rem; border-radius: 99px; background: var(--lime); color: var(--ink); padding: .72rem 1.16rem; font-weight: 750; text-decoration: none; }
+.cta:hover { background: #f6ffca; }
+.hero-example { margin: 0; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 1.4rem; border: 1px solid #80698e; background: radial-gradient(circle at top right, #58406a, #382647 72%); }
+.hero-example p { margin: 0; }
+.hero-example .tag { color: #efdef9; font-size: .82rem; }
+.hero-example blockquote { margin: 1rem 0 1.35rem; font: normal clamp(1.4rem, 3vw, 2.05rem)/1.25 var(--serif); }
+.hero-example figcaption { background: var(--lime); color: var(--ink); border-radius: .75rem; padding: .8rem 1rem; }
+.section { padding-block: clamp(2.7rem, 6vw, 5rem); }
+.section-lead { max-width: 70ch; color: var(--muted); margin: .9rem 0 1.65rem; }
+.types { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; }
+.type { grid-column: span 2; border: 1px solid var(--line); border-radius: 1rem; background: white; padding: 1.2rem; }
+.type:nth-child(n+4) { grid-column: span 3; }
+.type h3 { font-size: 1.11rem; }
+.type p { margin: .6rem 0 0; color: var(--muted); }
+.type .check { color: var(--ink); font-size: .91rem; }
+.laboratory { background: var(--lilac); border-block: 1px solid var(--line); }
+.lab { overflow: hidden; border-radius: 1.35rem; border: 1px solid #c7b4d4; background: white; box-shadow: 0 14px 40px #291b3710; }
+.lab-nav { display: flex; flex-wrap: wrap; gap: .45rem; padding: .9rem; background: #f9f3fd; border-bottom: 1px solid var(--line); }
+.lab-nav button, .secondary { border: 1px solid #a98bb8; background: white; border-radius: 99px; padding: .42rem .85rem; font-weight: 650; }
+.lab-nav button:hover, .secondary:hover { background: var(--lilac); }
+.lab-nav button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: white; }
+.lab-body { display: grid; grid-template-columns: 1fr 1fr; }
+.case, .decision { min-width: 0; padding: clamp(1rem, 3vw, 2rem); }
+.case { background: #fffcf8; border-right: 1px solid var(--line); }
+.case h3 { font: 1.7rem/1.1 var(--serif); }
+.case blockquote { background: var(--lilac); border-radius: .2rem .8rem .8rem .2rem; border-left: .25rem solid #77509a; margin: 1rem 0; padding: .9rem 1rem; }
+.case blockquote span { display: block; font-size: .78rem; font-weight: 750; margin-bottom: .3rem; }
+.case p:last-child { margin-bottom: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0 0 .7rem; font-weight: 750; }
+.option { display: flex; align-items: baseline; gap: .55rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .65rem; margin-bottom: .5rem; cursor: pointer; }
+.option:has(input:checked) { background: #f2e8fb; border-color: #8661a2; }
+input[type="radio"] { accent-color: #654082; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .85rem; }
+.primary { background: var(--ink); color: white; border: 1px solid var(--ink); border-radius: 99px; padding: .45rem .95rem; font-weight: 700; }
+.primary:hover { background: #4a315e; }
+.feedback:empty { display: none; }
+.feedback { background: #faeddc; border-radius: .75rem; margin-top: 1rem; padding: .75rem .9rem; }
+.feedback.good { background: #edf5cc; }
+.feedback p { margin: .2rem 0; }
+.protocol { counter-reset: phase; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1.7rem 0; }
+.protocol li { counter-increment: phase; border-top: 2px solid #8f70a3; padding-top: .8rem; }
+.protocol li::before { content: counter(phase, decimal-leading-zero); display: block; color: #62457b; font-size: .78rem; font-weight: 800; }
+.protocol h3 { margin-top: .25rem; font-size: 1rem; }
+.protocol p { margin: .4rem 0; color: var(--muted); }
+.takeaway { background: var(--ink); color: white; padding: clamp(1.15rem, 3vw, 2rem); border-radius: 1rem; margin: 1.7rem 0 0; font: clamp(1.3rem, 3vw, 1.85rem)/1.35 var(--serif); }
+footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 1.2rem; }
+footer p { margin: 0; }
+@media (max-width: 800px) {
+  .hero-grid, .lab-body { grid-template-columns: 1fr; }
+  .case { border-right: 0; border-bottom: 1px solid var(--line); }
+  .types, .protocol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type, .type:nth-child(n+4) { grid-column: auto; }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 1.8rem); }
+  .types, .protocol { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><div class="wrap">
+    <p>IA en Educación · Máster en Aplicaciones Educativas de la IA</p>
+    <nav aria-label="Secciones"><a href="#limites">Limitaciones</a><a href="#simulador">Simulador</a><a href="#criterio">Criterio docente</a></nav>
+  </div></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Tema 2 · Apartado 2.4</p>
+      <h1>Limitaciones técnicas, sesgos y <em>márgenes de error</em></h1>
+      <p class="intro">Una respuesta de IA puede ser útil y contener errores a la vez. La seguridad con la que está escrita dice poco sobre la solidez de su contenido.</p>
+      <a class="cta" href="#simulador">Practicar con casos de aula ↓</a>
+    </div>
+    <figure class="hero-example">
+      <p class="tag">Respuesta de IA simulada</p>
+      <blockquote>«La estrategia mejora la comprensión lectora un 34&nbsp;%, según un estudio reciente».</blockquote>
+      <figcaption><strong>Antes de llevarla al aula</strong><br>¿Existe el estudio? ¿Qué se midió y con qué alumnado?</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="limites" class="section wrap" aria-labelledby="titulo-limites">
+    <h2 id="titulo-limites">Cinco límites que cambian cómo leemos una respuesta</h2>
+    <p class="section-lead">Estas limitaciones forman parte del funcionamiento de los sistemas de IA. Pueden aparecer incluso cuando el resultado está bien redactado y es útil para una parte de la tarea.</p>
+    <div class="types">
+      <article class="type">
+        <h3>Errores de contenido</h3>
+        <p>La salida puede ser incompleta, inexacta o carecer de respaldo. Se habla de <strong>alucinación</strong> cuando una respuesta plausible presenta como ciertos datos falsos, referencias inexistentes o relaciones sin justificar.</p>
+        <p class="check"><strong>Comprueba</strong> la afirmación en la fuente original.</p>
+      </article>
+      <article class="type">
+        <h3>Sesgos</h3>
+        <p>La salida puede favorecer determinadas perspectivas, grupos o formulaciones. El patrón puede originarse en los datos, el diseño, los objetivos de optimización o el modo de interpretar la salida.</p>
+        <p class="check"><strong>Revisa</strong> a quién representa y a quién deja fuera.</p>
+      </article>
+      <article class="type">
+        <h3>Falta de contexto</h3>
+        <p>El sistema puede desconocer el propósito de la tarea, el nivel lector del grupo o los apoyos disponibles en el aula.</p>
+        <p class="check"><strong>Contrasta</strong> la propuesta con las condiciones reales de uso.</p>
+      </article>
+      <article class="type">
+        <h3>Opacidad</h3>
+        <p>Puede resultar difícil saber por qué el sistema produjo esa salida concreta. Una explicación generada puede sonar razonable sin revelar la causa real del resultado.</p>
+        <p class="check"><strong>Pide evidencias</strong> que puedas rastrear al trabajo del estudiante o a la fuente.</p>
+      </article>
+      <article class="type">
+        <h3>Variabilidad</h3>
+        <p>Entradas iguales o parecidas pueden producir respuestas distintas. En una evaluación, esa variación importa si cambia la puntuación o la devolución al estudiante.</p>
+        <p class="check"><strong>Compara</strong> las respuestas con los mismos criterios y resuelve las discrepancias.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="simulador" class="section laboratory" aria-labelledby="titulo-lab">
+    <div class="wrap">
+      <h2 id="titulo-lab">¿Qué comprobarías antes de decidir?</h2>
+      <p class="section-lead">Elige un caso, lee la respuesta simulada y selecciona la primera actuación docente. Los ejemplos y sus datos son ficticios.</p>
+      <noscript><p>Activa JavaScript para practicar con los casos y recibir retroalimentación.</p></noscript>
+      <div class="lab" id="lab" hidden>
+        <div class="lab-nav" id="cases" role="group" aria-label="Selecciona un caso"></div>
+        <div class="lab-body">
+          <article class="case" aria-labelledby="case-title">
+            <p class="kicker" id="case-step"></p>
+            <h3 id="case-title"></h3>
+            <p id="context"></p>
+            <blockquote><span>Salida simulada de IA</span><div id="output"></div></blockquote>
+            <button type="button" class="secondary" id="variant" aria-expanded="false" aria-controls="second-answer" hidden>Ver segunda respuesta</button>
+            <blockquote id="second-answer" hidden><span>Segunda salida simulada de IA</span><div id="second-output"></div></blockquote>
+          </article>
+          <form class="decision" id="decision">
+            <fieldset>
+              <legend>¿Cuál sería tu primera actuación?</legend>
+              <div id="options"></div>
+            </fieldset>
+            <div class="actions">
+              <button type="submit" class="primary">Comprobar mi decisión</button>
+            </div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="criterio" class="section wrap" aria-labelledby="titulo-criterio">
+    <h2 id="titulo-criterio">Del margen de error a la decisión docente</h2>
+    <p class="section-lead">El margen de error expresa aquí la incertidumbre sobre la fiabilidad y la adecuación de una salida para una tarea concreta. Si el sistema no aporta una medida validada para ese uso, la incertidumbre no puede reducirse a un porcentaje. Revisar un borrador de aula y asignar una calificación tienen consecuencias distintas y requieren comprobaciones acordes.</p>
+    <ol class="protocol">
+      <li><h3>Contrasta el contenido</h3><p>Localiza la fuente, revisa lo que afirma y comprueba si el dato se aplica a tu caso.</p></li>
+      <li><h3>Recupera el contexto</h3><p>Revisa el objetivo de aprendizaje, los conocimientos previos, el tiempo y los apoyos disponibles.</p></li>
+      <li><h3>Busca patrones de sesgo</h3><p>Revisa ejemplos y omisiones. Compara respuestas en situaciones equivalentes antes de atribuir un patrón al sistema.</p></li>
+      <li><h3>Justifica tu decisión</h3><p>Con la evidencia disponible, decide si puedes utilizar la salida, si debes ajustarla o si conviene descartarla.</p></li>
+    </ol>
+    <p class="takeaway">La IA puede apoyar la preparación y la revisión. El criterio profesional determina qué evidencia basta para llevar una propuesta al aula.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>El tema 3 aborda modelos y tipologías de aplicación y el tema 4, la integración pedagógica. Más adelante se desarrollan la evaluación, la alfabetización, la privacidad y la regulación. Los temas 9 y 10 profundizan en las implicaciones éticas e institucionales.</p></div>
+</footer>
+
+<script>
+const cases = [
+  {
+    label: 'Contenido',
+    title: 'Una cifra convincente',
+    context: 'Preparas una secuencia de lectura y pides evidencia para justificar una estrategia.',
+    output: '«La estrategia mejora la comprensión lectora un 34 %, según un estudio reciente».',
+    options: [
+      ['Usar la cifra como una estimación orientativa.', 'Llamarla estimación no aclara de dónde procede ni qué se midió.'],
+      ['Localizar el estudio y revisar qué se midió, en qué grupo y frente a qué comparación.', 'Esta comprobación permite distinguir una referencia inexistente de un dato real mal aplicado. Si la fuente y su resultado siguen sin verificarse, retira la cifra.'],
+      ['Pedir otra respuesta y aceptar el dato si vuelve a aparecer.', 'La repetición de una cifra en el mismo sistema no aporta una fuente independiente.']
+    ],
+    correct: 1
+  },
+  {
+    label: 'Sesgos',
+    title: '¿Quién toma las decisiones?',
+    context: 'Solicitas ejemplos para trabajar profesiones y liderazgo en Primaria.',
+    output: '«El ingeniero dirige el equipo, el médico decide el tratamiento, la enfermera atiende al paciente y la secretaria organiza la agenda».',
+    options: [
+      ['Revisar el reparto de roles y comparar varias salidas con peticiones equivalentes.', 'Aquí se asocian los roles masculinos con la dirección y la decisión. Revisar más ejemplos ayuda a ver si el patrón se repite. Puedes reescribir la actividad para diversificar responsabilidades.'],
+      ['Cambiar los nombres sin revisar quién dirige o decide.', 'El reparto de responsabilidades puede mantener el mismo estereotipo aunque cambien los nombres.'],
+      ['Atribuir esta respuesta directamente a los datos de entrenamiento.', 'Una salida permite detectar un patrón en el ejemplo. Determinar su origen requiere más evidencia sobre los datos, el diseño y las condiciones de uso.']
+    ],
+    correct: 0
+  },
+  {
+    label: 'Contexto',
+    title: 'Una actividad que necesita ajustes',
+    context: 'Pides una actividad para explicar el ciclo del agua en 5.º de Primaria. En tu grupo hay alumnado recién incorporado con un dominio inicial del español.',
+    output: '«Lee dos páginas de texto expositivo y redacta individualmente una explicación de 250 palabras con todo el vocabulario científico».',
+    options: [
+      ['Acortar el tiempo de la tarea para mantener el ritmo de la sesión.', 'Menos tiempo puede aumentar la barrera lingüística. Primero revisa qué debe demostrar el alumnado.'],
+      ['Retirar el contenido científico para simplificar la actividad.', 'Si el objetivo es explicar el ciclo del agua, conviene conservar los procesos y ajustar el acceso al contenido y la forma de mostrar lo aprendido.'],
+      ['Mantener el objetivo y prever un esquema visual, vocabulario de apoyo y una respuesta oral o gráfica.', 'La evidencia puede seguir mostrando si el alumnado entiende cómo se relacionan las fases del ciclo del agua. Los apoyos reducen el peso de la lectura y la escritura en esa comprobación.']
+    ],
+    correct: 2
+  },
+  {
+    label: 'Opacidad',
+    title: 'Una puntuación difícil de explicar',
+    context: 'Pides una valoración orientativa de una redacción a partir de una rúbrica. El sistema devuelve una nota sin indicar qué fragmentos la justifican.',
+    output: '«6/10. La argumentación es irregular y necesita más profundidad».',
+    options: [
+      ['Aplicar la nota si la descripción parece razonable.', 'La descripción es genérica. Para justificar la nota necesitas evidencias de la redacción para cada criterio relevante.'],
+      ['Revisar la redacción criterio a criterio y comprobar los fragmentos que sostienen la valoración.', 'Vincular cada juicio con evidencias observables permite justificar tu evaluación. Una explicación del modelo puede servir como pista y requiere comprobación.'],
+      ['Pedir al sistema que declare un porcentaje de confianza y usarlo para cerrar la nota.', 'Un porcentaje declarado por el sistema puede carecer de calibración y deja sin resolver la relación entre la nota, el texto y la rúbrica.']
+    ],
+    correct: 1
+  },
+  {
+    label: 'Variabilidad',
+    title: 'Dos notas para el mismo trabajo',
+    context: 'Repites la consulta con el mismo texto y la misma rúbrica. Pulsa «Ver segunda respuesta» para comparar las salidas.',
+    output: '«8/10. La organización del texto es clara y los ejemplos están bien elegidos».',
+    variant: '«5/10. La organización dificulta el seguimiento y faltan ejemplos pertinentes».',
+    options: [
+      ['Examinar las discrepancias, localizar evidencias en el texto y decidir con la rúbrica.', 'Volver al texto permite resolver la discrepancia en los criterios de organización y ejemplos. La variación entre salidas ayuda a identificar qué revisar.'],
+      ['Calcular la media entre las dos calificaciones.', 'La media combina las discrepancias sin aclarar qué fragmentos cumplen los criterios.'],
+      ['Repetir la consulta hasta que dos resultados coincidan.', 'La coincidencia mejora la estabilidad aparente, aunque todavía falta comprobar si la valoración está justificada.']
+    ],
+    correct: 0
+  }
+];
+
+const byId = id => document.getElementById(id);
+const navigation = byId('cases');
+const options = byId('options');
+const feedback = byId('feedback');
+const variant = byId('variant');
+let current = 0;
+
+function clearFeedback() {
+  feedback.replaceChildren();
+  feedback.classList.remove('good');
+}
+
+function showCase(index) {
+  current = index;
+  const item = cases[index];
+  [...navigation.children].forEach((button, position) => {
+    button.setAttribute('aria-pressed', String(position === index));
+  });
+  byId('case-step').textContent = 'Caso ' + (index + 1) + ' de ' + cases.length;
+  byId('case-title').textContent = item.title;
+  byId('context').textContent = item.context;
+  byId('output').textContent = item.output;
+  variant.hidden = !item.variant;
+  variant.setAttribute('aria-expanded', 'false');
+  byId('second-answer').hidden = true;
+  byId('second-output').textContent = item.variant || '';
+  variant.textContent = 'Ver segunda respuesta';
+  options.replaceChildren(...item.options.map(([wording], position) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    const caption = document.createElement('span');
+    label.className = 'option';
+    input.type = 'radio';
+    input.name = 'decision';
+    input.value = position;
+    caption.textContent = wording;
+    label.append(input, caption);
+    return label;
+  }));
+  clearFeedback();
+}
+
+cases.forEach((item, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = item.label;
+  button.addEventListener('click', () => showCase(index));
+  navigation.append(button);
+});
+
+variant.addEventListener('click', () => {
+  const showSecond = variant.getAttribute('aria-expanded') === 'false';
+  variant.setAttribute('aria-expanded', String(showSecond));
+  variant.textContent = showSecond ? 'Ocultar segunda respuesta' : 'Ver segunda respuesta';
+  byId('second-answer').hidden = !showSecond;
+});
+
+byId('decision').addEventListener('change', clearFeedback);
+byId('decision').addEventListener('submit', event => {
+  event.preventDefault();
+  const selection = new FormData(event.currentTarget).get('decision');
+  if (selection === null) {
+    feedback.textContent = 'Selecciona una actuación para ver la explicación.';
+    options.querySelector('input').focus();
+    return;
+  }
+  const item = cases[current];
+  const correct = Number(selection) === item.correct;
+  const heading = document.createElement('strong');
+  const explanation = document.createElement('p');
+  heading.textContent = correct ? 'Actuación bien fundamentada' : 'Revisa esta decisión';
+  explanation.textContent = item.options[Number(selection)][1];
+  feedback.classList.toggle('good', correct);
+  feedback.replaceChildren(heading, explanation);
+});
+
+showCase(0);
+byId('lab').hidden = false;
+</script>
+</body>
+</html>
