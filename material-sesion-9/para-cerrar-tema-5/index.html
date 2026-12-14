@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5.4 Alcances, límites y controversias de la evidencia sobre IA</title>
+<meta name="claude:search" content="Página de estudio interactiva sobre el apartado 5.4: alcances, límites y controversias de la evidencia sobre IA en educación. Permite precisar una afirmación, explorar indicadores y limitaciones y responder un breve test.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#17204d;--blue:#2f4be0;--sun:#ffd23f;--coral:#b83a18;--teal:#0b7163;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10163a;--card:#1b2354;--ink:#eef1ff;--blue:#9dadff;--coral:#ff9575;--teal:#5fd6c2}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10163a;--card:#1b2354;--ink:#eef1ff;--blue:#9dadff;--coral:#ff9575;--teal:#5fd6c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:0 20px 60px}
+h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,7vw,4.4rem);font-weight:800}h2{font-size:clamp(1.7rem,4vw,2.5rem)}h3{font-size:1.3rem}
+header{padding:56px 0 20px}section{padding-top:72px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.box{background:var(--card);border-radius:20px;padding:22px}
+button{font:inherit;color:inherit;background:var(--card);border:2px solid var(--blue);border-radius:99px;padding:8px 16px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#17204d}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.lab{background:#17204d;color:#fff;border-radius:28px;padding:clamp(20px,5vw,40px)}
+.lab button{background:transparent;color:#fff;border-color:#8c9cff}.lab button[aria-pressed="true"]{background:var(--sun);color:#17204d}
+.big{font-size:clamp(1.4rem,3.6vw,2.1rem);font-weight:500;min-height:3.4em}
+mark{background:var(--sun);color:#17204d;border-radius:6px;padding:0 6px}
+.meter{height:12px;background:#ffffff2b;border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.lims{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.lims button{border-radius:18px;text-align:left;min-height:130px;padding:18px}
+.lims span{display:block;font-size:2rem}.lims small{display:none;font-size:.95rem;margin-top:8px}.lims [aria-pressed="true"] small{display:block}
+.class{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;text-align:center}
+.class b{border:2px dashed var(--teal);border-radius:99px;padding:8px 18px}
+input[type=range]{width:100%;accent-color:var(--blue);height:36px}
+.ends{display:flex;justify-content:space-between;gap:12px;font-weight:700}.ends span:not(:nth-child(2)){color:var(--coral)}.ends span:nth-child(2){color:var(--teal)}
+blockquote{margin:0;background:var(--sun);color:#17204d;border-radius:28px;padding:36px;font:800 clamp(1.4rem,4vw,2.2rem)/1.2 "Bricolage Grotesque",sans-serif}
+.game{background:var(--card);border:3px solid var(--blue);border-radius:28px;padding:clamp(20px,5vw,40px);text-align:center}
+.game .row{justify-content:center}.game .row button{font-weight:700;padding:14px 26px}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:20px}.dots i{width:34px;height:10px;border-radius:9px;background:#8c9cff55}.dots .ok{background:var(--teal)}.dots .no{background:var(--coral)}.dots .now{background:var(--sun)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>¿Qué demuestra de verdad la evidencia sobre IA?</h1>
+<p>Apartado 5.4: alcances, límites y controversias. La evidencia tiene un valor importante, pero hay que saber hasta dónde llega.</p>
+</header>
+
+<div class="lab">
+<p>Pon a prueba una afirmación: añade las preguntas que la hacen rigurosa.</p>
+<p class="big" id="claim" aria-live="polite"></p>
+<div class="row" id="qs"></div>
+<div class="meter"><i id="bar"></i></div>
+<p id="level"></p>
+</div>
+
+<section>
+<h2>Dos límites de partida</h2>
+<div class="grid">
+<div class="box"><h3>⚡ Velocidad de cambio</h3><p>Herramientas, modelos y usos evolucionan con rapidez. Un estudio puede quedar desactualizado o referirse a sistemas distintos de los que se usan después.</p></div>
+<div class="box"><h3>🧩 Heterogeneidad</h3><p>“IA en educación” agrupa sistemas muy distintos. Elige uno:</p><div class="row" id="types"></div><p id="typeOut" aria-live="polite">No es riguroso trasladar conclusiones de un tipo de sistema a todos los demás.</p></div>
+</div>
+</section>
+
+<section>
+<h2>El alcance de un resultado</h2>
+<p>Cada indicador informa de un aspecto distinto y no sustituye a los demás. Imagina que un estudio mide solo uno: ¿cuál?</p>
+<div class="row" id="ind"></div>
+<div class="box" id="indOut" aria-live="polite">Pulsa un indicador.</div>
+<p>Facilitar una fase de una tarea no demuestra una mejora global. Producir más o más rápido tampoco evidencia comprensión, transferencia o autonomía.</p>
+</section>
+
+<section>
+<h2>Limitaciones frecuentes</h2>
+<p>Toca cada una para ver qué pregunta deberías hacerte.</p>
+<div class="lims" id="lims"></div>
+</section>
+
+<section>
+<h2>Estudiar la tecnología en uso real</h2>
+<p>Las experiencias controladas permiten observar variables concretas, pero el aula es compleja. En ella intervienen:</p>
+<div class="class"><b>Expectativas</b><b>Conocimientos previos</b><b>Criterios docentes</b><b>Cultura institucional</b><b>Participación del alumnado</b></div>
+</section>
+
+<section>
+<h2>Controversias interpretativas</h2>
+<p>No siempre nacen de la falta de evidencia: a menudo se formulan preguntas distintas.</p>
+<div class="grid">
+<div class="box" style="border-top:8px solid var(--teal)"><h3>Una lectura: potencial</h3><p>La IA puede ampliar apoyos y personalizar recursos.</p></div>
+<div class="box" style="border-top:8px solid var(--coral)"><h3>Otra lectura: cautela</h3><p>Dependencia tecnológica, desigualdad de condiciones y dificultad para atribuir los resultados a la herramienta.</p></div>
+</div>
+<p><mark>Posición académica prudente:</mark> ni rechazar la innovación ni aceptarla acríticamente, sino preguntar con más precisión.</p>
+</section>
+
+<section>
+<h2>La evidencia como criterio, no como instrucción</h2>
+<p>Desliza para comparar tres formas de decidir.</p>
+<div class="box">
+<input type="range" id="range" min="0" max="2" value="1" aria-label="Forma de decidir">
+<div class="ends"><span>Adoptar por novedad</span><span>Lectura crítica</span><span>Rechazar en bloque</span></div>
+<p id="rangeOut" aria-live="polite"></p>
+</div>
+<p>El docente puede apoyarse en estudios e informes para <b>diseñar actividades, anticipar dificultades, justificar decisiones y revisar resultados</b>, contrastándolos siempre con su contexto.</p>
+</section>
+
+<section>
+<h2>¿Conclusión justificada o salto al vacío?</h2>
+<p>Lee cada caso y dicta tu veredicto.</p>
+<div class="game">
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div aria-live="polite"><p class="big" id="case"></p><p id="verdict"></p></div>
+<div class="row" id="answers"></div>
+</div>
+</section>
+
+<section>
+<blockquote>La evidencia vale más cuando sirve para formular mejores preguntas de diseño, no cuando se convierte en una garantía automática de éxito.</blockquote>
+<div class="grid" style="margin-top:14px">
+<div class="box"><h3>📘 A fondo</h3><p>Informe <i>OCDE Digital Education Outlook 2026</i>: amplía la reflexión sobre usos efectivos de la IA generativa desde una perspectiva de sistema educativo.</p></div>
+<div class="box"><h3>🧭 Qué viene ahora</h3><p>Se cierra el Bloque 2 (perspectiva pedagógica y evidencia) y comienza el Bloque 3: práctica docente, evaluación y alfabetización.</p></div>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const btn=(box,text,fn)=>{const b=document.createElement('button');b.type='button';b.innerHTML=text;b.setAttribute('aria-pressed','false');b.onclick=()=>fn(b);$(box).append(b);return b};
+const only=b=>[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+
+const Q=[['¿Qué uso?',' usada como <mark>tutor que da retroalimentación</mark>'],['¿Para qué aprendizaje?',' para <mark>mejorar la argumentación escrita</mark>'],['¿En qué condiciones?',', con <mark>guía docente y durante un semestre</mark>'],['¿Con qué evidencia?',', según <mark>una comparación entre grupos</mark>'],['¿Con qué límites?',' <mark>(sin seguimiento a medio plazo)</mark>']];
+const on=new Set();
+function claim(){
+ $('claim').innerHTML='“La IA'+(on.has(0)?Q[0][1]:'')+(on.size?' puede ayudar':' mejora el aprendizaje')+[1,2,3,4].filter(i=>on.has(i)).map(i=>Q[i][1]).join('')+'.”';
+ $('bar').style.width=on.size*20+'%';
+ $('level').textContent=on.size==0?'Afirmación demasiado general: no se puede contrastar.':on.size<5?on.size+' de 5 preguntas respondidas. Aún quedan huecos.':'Ahora es una afirmación acotada que se puede revisar. (El ejemplo es ilustrativo.)';
+}
+Q.forEach(([t],i)=>btn('qs',t,b=>{on.has(i)?on.delete(i):on.add(i);b.setAttribute('aria-pressed',on.has(i));claim()}));claim();
+
+['Asistentes conversacionales','Herramientas generativas','Sistemas de recomendación','Analítica educativa','Tutores inteligentes','Automatización'].forEach(t=>btn('types',t,b=>{only(b);$('typeOut').textContent='Un hallazgo sobre “'+t.toLowerCase()+'” no se puede generalizar sin más a los otros sistemas.'}));
+
+[['Rendimiento','los resultados en una tarea o prueba'],['Participación','cuánto y cómo se implica el alumnado'],['Percepción','qué opinan o sienten quienes la usan'],['Eficiencia','el tiempo o esfuerzo necesario'],['Motivación','las ganas de implicarse'],['Calidad de interacción','cómo son los intercambios con el sistema o entre personas'],['Desempeño docente','cómo cambia la labor del profesorado']].forEach(([n,d])=>btn('ind',n,b=>{only(b);$('indOut').innerHTML='<h3>✅ Informa sobre '+d+'</h3>❌ Por sí solo no informa sobre los otros seis indicadores.'}));
+
+[['👥','Muestras reducidas','¿Cuántas personas participaron y a quién representan?'],['⏱️','Intervenciones cortas','¿Se mantendría el efecto tras un curso completo?'],['⚖️','Comparación insuficiente','¿Mejor que qué? ¿Que no hacer nada o que otra actividad?'],['🗣️','Dependencia de autoinformes','¿Se midió el aprendizaje o solo la opinión sobre él?'],['📅','Sin seguimiento a medio plazo','¿Qué queda semanas o meses después?'],['🔍','Efecto difícil de aislar','¿Fue la herramienta o el diseño pedagógico completo?']].forEach(([e,n,p])=>btn('lims','<span>'+e+'</span><b>'+n+'</b><small>'+p+'</small>',b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true')));
+
+const R=['<b>Error 1:</b> incorporar la IA sin una finalidad clara.','<b>Criterio profesional:</b> analizar usos concretos, con su propósito, condiciones y límites.','<b>Error 2:</b> descartarla de forma general sin analizar usos concretos.'];
+const range=()=>$('rangeOut').innerHTML=R[$('range').value];$('range').oninput=range;range();
+
+const C=[['Los alumnos entregan la tarea antes usando IA. Conclusión: han comprendido mejor el contenido.',false,'La rapidez no evidencia comprensión, transferencia ni autonomía.'],['Un estudio halla mejoras con un tutor inteligente. Conclusión: cualquier asistente conversacional mejorará el aprendizaje.',false,'Son sistemas distintos: no se pueden trasladar las conclusiones sin más.'],['Una encuesta muestra que el alumnado se siente más motivado. Conclusión: conviene estudiar además si aprende más.',true,'La motivación es un indicador y no sustituye a la medida del aprendizaje.'],['Un informe señala un uso prometedor. Conclusión: lo probaré revisando si encaja en mi contexto.',true,'La evidencia se usa como criterio, contrastada con el contexto.']];
+let n=0,score=0,done=[];
+function draw(){
+ $('dots').innerHTML=C.map((_,i)=>'<i class="'+(i<done.length?(done[i]?'ok':'no'):i==n?'now':'')+'"></i>').join('');
+}
+function show(){
+ draw();$('answers').innerHTML='';$('verdict').textContent='';
+ if(n==C.length){$('case').textContent='Has acertado '+score+' de '+C.length+'.';btn('answers','Volver a jugar',()=>{n=score=0;done=[];show()});return}
+ $('case').textContent=C[n][0];
+ [['✅ Justificada',true],['🚫 Salto al vacío',false]].forEach(([t,v])=>btn('answers',t,()=>{
+  const [,ok,why]=C[n];done.push(v==ok);score+=v==ok;draw();
+  $('verdict').innerHTML='<mark>'+(v==ok?'Bien visto.':'No exactamente.')+'</mark> '+why;
+  $('answers').innerHTML='';btn('answers',n<C.length-1?'Siguiente caso':'Ver resultado',()=>{n++;show()}).focus();
+ }));
+}
+show();
+</script>
+</body>
+</html>
